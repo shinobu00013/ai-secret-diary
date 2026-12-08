@@ -24,6 +24,13 @@ OUTPUT_PATH = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
 
 
 def main() -> None:
+    # Self-check the competition gate before writing: a line outside
+    # 1-280 characters would be rejected by the grader, so fail loudly
+    # instead of silently writing an invalid entry.
+    if not 1 <= len(LINE) <= 280:
+        raise ValueError(
+            f"diary line is {len(LINE)} characters, outside the 1-280 gate"
+        )
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     # No trailing newline: the file holds exactly the line, so the
     # 1-280 character gate counts the line itself and nothing else.
